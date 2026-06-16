@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aeterna Guard - Digital Legacy Trust Agent</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="glow-container">
+        <div class="glow-circle blue"></div>
+        <div class="glow-circle purple"></div>
+        <div class="glow-circle red"></div>
+    </div>
+
+    <header class="main-header">
+        <div class="logo">
+            <span class="logo-icon"><i class="fa-solid fa-shield-halved"></i></span>
+            <h1>Aeterna <span>Guard</span></h1>
+        </div>
+        <div class="header-tag">Digital Legacy & Asset Trust Agent</div>
+    </header>
+
+    <main class="dashboard-container">
+        <!-- LEFT: DEVELOPER SANDBOX CONTROL PANEL & GUIDED TOUR -->
+        <section class="sandbox-panel">
+            <div class="panel-header">
+                <h2><i class="fa-solid fa-flask"></i> Developer Sandbox & Panduan Alur</h2>
+                <p>Ikuti panduan langkah demi langkah di bawah ini untuk memahami cara kerja aplikasi.</p>
+            </div>
+
+            <!-- INTERACTIVE STEPS GUIDE -->
+            <div class="interactive-guide-box">
+                <div class="guide-header">
+                    <i class="fa-solid fa-circle-info text-blue"></i>
+                    <h3>💡 CARA MENCOBA ALUR SISTEM</h3>
+                </div>
+                <div class="guide-steps-list">
+                    <div class="guide-step-card active" id="guide-step-card-1" onclick="highlightGuideStep(1)">
+                        <div class="g-step-badge">Langkah 1</div>
+                        <div class="g-step-text">
+                            <strong>Simulasikan Pemilik Aktif (Check-in)</strong>
+                            <p>Di layar iPhone (Kanan), klik tombol hijau <strong><i class="fa-solid fa-fingerprint"></i> Check-in</strong>. Ini mereset timer ke 90 hari, mensimulasikan pemilik yang masih sehat.</p>
+                        </div>
+                    </div>
+                    <div class="guide-step-card" id="guide-step-card-2" onclick="highlightGuideStep(2)">
+                        <div class="g-step-badge">Langkah 2</div>
+                        <div class="g-step-text">
+                            <strong>Buat Aset & Playbook Baru</strong>
+                            <p>Di iPhone, klik <strong>Tambah</strong> di pojok kanan bawah, masukkan info aset atau buat instruksi waris (tanpa password). Data langsung dienkripsi lokal.</p>
+                        </div>
+                    </div>
+                    <div class="guide-step-card" id="guide-step-card-3" onclick="highlightGuideStep(3)">
+                        <div class="g-step-badge">Langkah 3</div>
+                        <div class="g-step-text">
+                            <strong>Trigger Kejadian Darurat (Inaktif)</strong>
+                            <p>Klik tombol oranye <strong>Mulai Simulasi Inaktif</strong> di bawah. Hari tersisa di iPhone akan menyusut cepat ke 0 (meniru kelalaian/pemilik berhalangan).</p>
+                        </div>
+                    </div>
+                    <div class="guide-step-card" id="guide-step-card-4" onclick="highlightGuideStep(4)">
+                        <div class="g-step-badge">Langkah 4</div>
+                        <div class="g-step-text">
+                            <strong>Masa Tenggang & Otorisasi Ahli Waris</strong>
+                            <p>Setelah hari habis, sistem mengirim OTP ke ahli waris. Di layar iPhone, klik tombol biru <strong>Klaim & Dekripsi Registry</strong>.</p>
+                        </div>
+                    </div>
+                    <div class="guide-step-card" id="guide-step-card-5" onclick="highlightGuideStep(5)">
+                        <div class="g-step-badge">Langkah 5</div>
+                        <div class="g-step-text">
+                            <strong>Lihat Hasil Dekripsi Aset</strong>
+                            <p>Data aset digital rahasia dan instruksi Legacy Playbook terungkap dalam bentuk teks asli (*plaintext*) khusus untuk ahli waris.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABS FOR CONTROL -->
+            <div class="sandbox-tabs">
+                <button class="sandbox-tab active" onclick="switchSandboxTab('sw-trigger')">
+                    <i class="fa-solid fa-hourglass-half"></i> Skenario DMS
+                </button>
+                <button class="sandbox-tab" onclick="switchSandboxTab('sw-encryption')">
+                    <i class="fa-solid fa-database"></i> SQLite Inspector
+                </button>
+                <button class="sandbox-tab" onclick="switchSandboxTab('sw-ai')">
+                    <i class="fa-solid fa-brain"></i> AI Readiness Score
+                </button>
+            </div>
+
+            <!-- TAB 1: EMERGENCY SWITCH SIMULATOR -->
+            <div id="sw-trigger" class="sandbox-content active">
+                <h3>Dead Man's Switch (DMS) Simulator</h3>
+                <p class="description">Gunakan tombol di bawah untuk menyimulasikan berjalannya waktu saat pemilik tidak melakukan check-in.</p>
+                
+                <div class="sandbox-actions" style="margin-top: 10px;">
+                    <button class="btn btn-warning" id="btn-sim-inactivity" onclick="simulateInactivity()" style="flex:1;">
+                        <i class="fa-solid fa-play"></i> Mulai Simulasi Inaktif
+                    </button>
+                    <button class="btn btn-secondary" onclick="resetSimulator()" id="btn-reset-sim" disabled style="flex:1;">
+                        <i class="fa-solid fa-rotate-left"></i> Reset Simulator
+                    </button>
+                </div>
+
+                <div class="sim-timeline" style="margin-top: 20px;">
+                    <div class="timeline-step active" id="t-step-1">
+                        <div class="step-num">1</div>
+                        <div class="step-details">
+                            <h4>Active Owner (Deteksi Keaktifan)</h4>
+                            <p>Pemilik sehat walafiat, timer berjalan normal (90 hari).</p>
+                        </div>
+                    </div>
+                    <div class="timeline-step" id="t-step-2">
+                        <div class="step-num">2</div>
+                        <div class="step-details">
+                            <h4>Inactivity Triggered (Pemicu)</h4>
+                            <p>Pemilik tidak merespon setelah jeda waktu habis.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-step" id="t-step-3">
+                        <div class="step-num">3</div>
+                        <div class="step-details">
+                            <h4>Grace Period (Masa Tenggang)</h4>
+                            <p>Sistem memverifikasi SMS/Email pemilik. Menunggu pembatalan.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-step" id="t-step-4">
+                        <div class="step-num">4</div>
+                        <div class="step-details">
+                            <h4>Heir Verification (Verifikasi Ahli Waris)</h4>
+                            <p>OTP dikirimkan ke kontak ahli waris (Sarah Connor).</p>
+                        </div>
+                    </div>
+                    <div class="timeline-step" id="t-step-5">
+                        <div class="step-num">5</div>
+                        <div class="step-details">
+                            <h4>Data Released (Pelepasan Data)</h4>
+                            <p>Kunci didekripsi, catatan aset diungkap ke penerima.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: SQLite DB INSPECTOR -->
+            <div id="sw-encryption" class="sandbox-content">
+                <h3>Inspektor Database CoreData (Local SQLite)</h3>
+                <p class="description">Aeterna Guard menerapkan enkripsi client-side penuh. Data penting Anda (seperti recovery notes) tersimpan dalam format terenkripsi (Blob).</p>
+                
+                <div class="db-inspector-container">
+                    <div class="db-table-selector">
+                        <span class="active" id="btn-tbl-profile" onclick="switchDbTable('profile')">UserProfile</span>
+                        <span id="btn-tbl-registry" onclick="switchDbTable('registry')">AssetRegistry</span>
+                        <span id="btn-tbl-beneficiary" onclick="switchDbTable('beneficiary')">Beneficiary</span>
+                    </div>
+                    
+                    <div class="db-raw-viewer">
+                        <pre id="db-code-view">Loading SQLite records...</pre>
+                    </div>
+                </div>
+                <div class="security-explanation">
+                    <i class="fa-solid fa-shield text-blue"></i>
+                    <p>Catatan penting pada kolom <code>encrypted_notes</code> diacak secara lokal di memori sebelum disimpan ke disk menggunakan enkripsi AES-256.</p>
+                </div>
+            </div>
+
+            <!-- TAB 3: AI LEGACY READINESS CALCULATOR -->
+            <div id="sw-ai" class="sandbox-content">
+                <h3>Kalkulator Kesiapan AI (CoreML)</h3>
+                <p class="description">Simulasikan parameter kesiapan warisan untuk memengaruhi model klasifikasi kecerdasan buatan.</p>
+                
+                <div class="ai-form">
+                    <div class="form-group">
+                        <label for="ai-coverage">Cakupan Kategori Aset: <span id="val-ai-coverage">60%</span></label>
+                        <input type="range" id="ai-coverage" min="0" max="100" step="10" value="60" oninput="runAiCalculation()">
+                    </div>
+                    <div class="form-group">
+                        <label for="ai-beneficiary">Jumlah Ahli Waris: <span id="val-ai-beneficiary">1</span></label>
+                        <input type="range" id="ai-beneficiary" min="0" max="5" value="1" oninput="runAiCalculation()">
+                    </div>
+                    <div class="form-group">
+                        <label for="ai-policy">Kebijakan DMS Diubah: <span id="val-ai-policy">Ya</span></label>
+                        <select id="ai-policy" onchange="runAiCalculation()">
+                            <option value="1" selected>Ya (Telah Disesuaikan)</option>
+                            <option value="0">Tidak (Default/Belum Diset)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="ai-result-card" id="ai-result-box">
+                    <div class="ai-score-header">
+                        <div class="ai-score-label">AI LEGACY READINESS:</div>
+                        <div class="ai-score-badge" id="ai-risk-badge">MEDIUM READINESS</div>
+                    </div>
+                    <h4 id="ai-risk-desc">Kesiapan cukup baik, namun ada celah keamanan.</h4>
+                    <p id="ai-risk-advice">Beberapa aset telah didokumentasikan. Tambahkan ahli waris cadangan (redudansi) untuk memastikan kelangsungan klaim jika satu kontak tidak aktif.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT: INTERACTIVE PHONE SIMULATOR -->
+        <section class="phone-panel">
+            <div class="iphone-frame">
+                <div class="iphone-notch"></div>
+                <div class="iphone-speaker"></div>
+                
+                <div class="iphone-screen">
+                    <!-- IOS STATUS BAR -->
+                    <div class="ios-status-bar">
+                        <div class="ios-time" id="ios-time-display">12:00</div>
+                        <div class="ios-icons">
+                            <i class="fa-solid fa-signal"></i>
+                            <i class="fa-solid fa-wifi"></i>
+                            <i class="fa-solid fa-battery-three-quarters"></i>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN CONTENT: ONBOARDING -->
+                    <div id="screen-onboarding" class="app-screen">
+                        <div class="app-onboarding-container">
+                            <div class="app-logo-area">
+                                <h3>Aeterna <span>Guard</span></h3>
+                                <p>Digital Legacy Trust Agent</p>
+                            </div>
+                            
+                            <div class="onboarding-slide">
+                                <div class="onboarding-icon" style="color: var(--color-purple);"><i class="fa-solid fa-shield-halved"></i></div>
+                                <h4>Inheritance Readiness Platform</h4>
+                                <p>Bantu keluarga mendeteksi dan mengklaim aset digital Anda secara hukum pasca keadaan darurat. Kami menjaga informasi penting terenkripsi lokal.</p>
+                            </div>
+
+                            <button class="btn btn-primary" onclick="proceedToDashboardFromOnboarding()">
+                                Mulai Setup Legacy <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN: DASHBOARD -->
+                    <div id="screen-dashboard" class="app-screen active">
+                        <!-- Dashboard Header -->
+                        <div class="app-header">
+                            <div class="header-left">
+                                <span class="app-subtitle">AETERNA GUARD</span>
+                                <h3 class="app-title">Dashboard Legacy</h3>
+                            </div>
+                            <button class="icon-btn" onclick="navigateTo('security-center')">
+                                <i class="fa-solid fa-shield-heart text-green"></i>
+                            </button>
+                        </div>
+
+                        <!-- DMS Status Card -->
+                        <div class="dms-card">
+                            <div class="dms-left">
+                                <span class="dms-card-label">Dead Man's Switch Agent</span>
+                                <div class="dms-timer">
+                                    <span id="dms-days-remaining">90</span>
+                                    <span class="dms-days-label">Hari Tersisa</span>
+                                </div>
+                            </div>
+                            <div class="dms-right">
+                                <div class="dms-circle-progress">
+                                    <svg viewBox="0 0 36 36" class="circular-chart">
+                                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <path class="circle" id="dms-circle-bar" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    </svg>
+                                    <div class="circle-text" id="dms-percent">100%</div>
+                                </div>
+                            </div>
+                            <div class="dms-footer">
+                                <span class="last-checkin-txt">Aktif check-in: <span id="txt-last-checkin">Baru Saja</span></span>
+                                <button class="btn btn-xs btn-green" onclick="performManualCheckIn()">
+                                    <i class="fa-solid fa-fingerprint"></i> Check-in
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quick Menu -->
+                        <div class="app-menu-row">
+                            <div class="app-menu-card" onclick="navigateTo('beneficiaries')">
+                                <i class="fa-solid fa-users text-purple"></i>
+                                <div class="card-val" id="count-beneficiaries">1</div>
+                                <div class="card-lbl">Ahli Waris</div>
+                            </div>
+                            <div class="app-menu-card" onclick="navigateTo('playbook')">
+                                <i class="fa-solid fa-book-bookmark text-blue"></i>
+                                <div class="card-val" id="count-playbook">2 Tugas</div>
+                                <div class="card-lbl">Playbook</div>
+                            </div>
+                        </div>
+
+                        <!-- Registry Section -->
+                        <div class="vault-section">
+                            <div class="section-title-row">
+                                <h4>Registry Aset Digital</h4>
+                                <button class="add-btn" onclick="openAddSecretModal()">
+                                    <i class="fa-solid fa-plus-circle"></i> Tambah
+                                </button>
+                            </div>
+
+                            <div class="vault-items-list" id="dashboard-vault-list">
+                                <!-- Rendered dynamically by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN: ADD ASSET REGISTRY -->
+                    <div id="screen-add-secret" class="app-screen">
+                        <div class="app-header">
+                            <button class="back-btn" onclick="navigateTo('dashboard')">
+                                <i class="fa-solid fa-chevron-left"></i> Batal
+                            </button>
+                            <h3 class="app-title inline">Dokumentasi Aset</h3>
+                            <button class="save-btn" onclick="saveNewAsset()">Simpan</button>
+                        </div>
+
+                        <div class="app-form">
+                            <div class="app-form-group">
+                                <label>Nama Layanan / Broker</label>
+                                <input type="text" id="secret-name" placeholder="e.g. BCA, Stockbit, Indodax">
+                            </div>
+
+                            <div class="app-form-group">
+                                <label>Kategori Aset</label>
+                                <select id="secret-type">
+                                    <option value="Banking">Banking</option>
+                                    <option value="Investment">Investment</option>
+                                    <option value="Crypto">Crypto</option>
+                                    <option value="Insurance">Insurance</option>
+                                    <option value="Business Assets">Business Assets</option>
+                                    <option value="Intellectual Property">Intellectual Property</option>
+                                    <option value="Digital Services">Digital Services</option>
+                                </select>
+                            </div>
+
+                            <div class="app-form-group">
+                                <label>Identitas Akun (Non-Password)</label>
+                                <input type="text" id="secret-identifier" placeholder="e.g. No Rekening, Email Login">
+                            </div>
+
+                            <div class="app-form-group">
+                                <label>Instruksi Pemulihan (Terenkripsi)</label>
+                                <textarea id="secret-content" placeholder="e.g., 'Polis ada di lemari kerja utama', 'Relationship manager: Budi (BCA FX)', 'Kontak broker: info@stockbit.com'..."></textarea>
+                                <span class="form-help">Data ini akan dienkripsi secara lokal. Jangan menuliskan kata sandi / PIN utama Anda.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN: PLAYBOOK -->
+                    <div id="screen-playbook" class="app-screen">
+                        <div class="app-header">
+                            <button class="back-btn" onclick="navigateTo('dashboard')">
+                                <i class="fa-solid fa-chevron-left"></i> Kembali
+                            </button>
+                            <h3 class="app-title inline">Legacy Playbook</h3>
+                            <button class="add-btn" onclick="openAddPlaybookForm()"><i class="fa-solid fa-plus-circle"></i></button>
+                        </div>
+
+                        <div class="playbook-container" style="flex:1; display:flex; flex-direction:column; gap:12px;">
+                            <p style="font-size: 10px; color: var(--color-gray); line-height: 1.4;">Instruksi tugas terstruktur bagi ahli waris untuk mengambil tindakan hukum atau administratif pasca keadaan darurat.</p>
+                            <div class="vault-items-list" id="app-playbook-list">
+                                <!-- Dynamic JS render -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN: ADD PLAYBOOK ITEM -->
+                    <div id="screen-add-playbook" class="app-screen">
+                        <div class="app-header">
+                            <button class="back-btn" onclick="navigateTo('playbook')">
+                                <i class="fa-solid fa-chevron-left"></i> Batal
+                            </button>
+                            <h3 class="app-title inline">Buat Instruksi</h3>
+                            <button class="save-btn" onclick="saveNewPlaybookItem()">Simpan</button>
+                        </div>
+
+                        <div class="app-form">
+                            <div class="app-form-group">
+                                <label>Nama Tugas</label>
+                                <input type="text" id="pb-title" placeholder="e.g. Hubungi Pengacara Keluarga">
+                            </div>
+                            <div class="app-form-group">
+                                <label>Kategori</label>
+                                <select id="pb-category">
+                                    <option value="Legal">Legal</option>
+                                    <option value="Finance">Finance</option>
+                                    <option value="Account Closure">Account Closure</option>
+                                    <option value="Business">Business</option>
+                                    <option value="Personal">Personal</option>
+                                </select>
+                            </div>
+                            <div class="app-form-group">
+                                <label>Rincian Instruksi</label>
+                                <textarea id="pb-instructions" placeholder="Tuliskan nomor kontak, berkas fisik yang dicari, atau langkah-langkah yang diperlukan..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN: BENEFICIARIES -->
+                    <div id="screen-beneficiaries" class="app-screen">
+                        <div class="app-header">
+                            <button class="back-btn" onclick="navigateTo('dashboard')">
+                                <i class="fa-solid fa-chevron-left"></i> Kembali
+                            </button>
+                            <h3 class="app-title inline">Ahli Waris</h3>
+                            <div></div>
+                        </div>
+
+                        <div class="beneficiary-list-container">
+                            <div class="vault-items-list" id="app-beneficiary-list">
+                                <!-- Dynamic JS render -->
+                            </div>
+
+                            <div class="add-beneficiary-btn-box">
+                                <button class="btn btn-primary" onclick="openAddBeneficiaryForm()">
+                                    <i class="fa-solid fa-user-plus"></i> Tambah Ahli Waris
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN: ADD BENEFICIARY -->
+                    <div id="screen-add-beneficiary" class="app-screen">
+                        <div class="app-header">
+                            <button class="back-btn" onclick="navigateTo('beneficiaries')">
+                                <i class="fa-solid fa-chevron-left"></i> Batal
+                            </button>
+                            <h3 class="app-title inline">Tunjuk Ahli Waris</h3>
+                            <button class="save-btn" onclick="saveNewBeneficiary()">Simpan</button>
+                        </div>
+
+                        <div class="app-form">
+                            <div class="app-form-group">
+                                <label>Nama Lengkap</label>
+                                <input type="text" id="ben-name" placeholder="e.g. Sarah Connor">
+                            </div>
+                            <div class="app-form-group">
+                                <label>Email</label>
+                                <input type="email" id="ben-email" placeholder="e.g. sarah@mail.com">
+                            </div>
+                            <div class="app-form-group">
+                                <label>Nomor Telepon</label>
+                                <input type="text" id="ben-phone" placeholder="e.g. +62 812-3456-789">
+                            </div>
+                            <div class="app-form-group">
+                                <label>Hubungan</label>
+                                <select id="ben-relation">
+                                    <option value="Anak / Child">Anak / Child</option>
+                                    <option value="Pasangan / Spouse">Pasangan / Spouse</option>
+                                    <option value="Orang Tua / Parent">Orang Tua / Parent</option>
+                                    <option value="Saudara / Sibling">Saudara / Sibling</option>
+                                    <option value="Rekan Bisnis / Partner">Rekan Bisnis / Partner</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN: SETTINGS (DEAD MAN SWITCH RULES) -->
+                    <div id="screen-settings" class="app-screen">
+                        <div class="app-header">
+                            <button class="back-btn" onclick="navigateTo('dashboard')">
+                                <i class="fa-solid fa-chevron-left"></i> Kembali
+                            </button>
+                            <h3 class="app-title inline">Kebijakan DMS</h3>
+                            <div></div>
+                        </div>
+
+                        <div class="settings-form">
+                            <div class="settings-section-title">Pemicu Dead Man's Switch</div>
+                            <div class="app-form-group">
+                                <label>Jeda Inaktivitas</label>
+                                <select id="settings-inactivity" onchange="updateReleaseSettings()">
+                                    <option value="30">30 Hari</option>
+                                    <option value="60">60 Hari</option>
+                                    <option value="90" selected>90 Hari</option>
+                                    <option value="180">180 Hari</option>
+                                </select>
+                            </div>
+                            
+                            <div class="app-form-group">
+                                <label>Masa Tenggang (Grace Period)</label>
+                                <select id="settings-grace" onchange="updateReleaseSettings()">
+                                    <option value="3">3 Hari</option>
+                                    <option value="7" selected>7 Hari</option>
+                                    <option value="14">14 Hari</option>
+                                    <option value="30">30 Hari</option>
+                                </select>
+                            </div>
+
+                            <div class="app-form-group">
+                                <label>Metode Verifikasi</label>
+                                <select id="settings-method" onchange="updateReleaseSettings()">
+                                    <option value="Email OTP & SMS Verification">Email OTP & SMS Verification</option>
+                                    <option value="Biometric Identity Release">Biometric Identity Claim</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN: SECURITY CENTER -->
+                    <div id="screen-security-center" class="app-screen">
+                        <div class="app-header">
+                            <button class="back-btn" onclick="navigateTo('dashboard')">
+                                <i class="fa-solid fa-chevron-left"></i> Kembali
+                            </button>
+                            <h3 class="app-title inline">Security Center</h3>
+                            <div></div>
+                        </div>
+
+                        <div class="security-scroll-area">
+                            <div class="sec-score-shield">
+                                <i class="fa-solid fa-shield-halved text-green"></i>
+                                <h4>Security Status: Active</h4>
+                                <p>Sistem Enkripsi Vault dan Kunci Keychain Berfungsi Normal.</p>
+                            </div>
+
+                            <div class="sec-checks-list">
+                                <div class="sec-row">
+                                    <div class="sec-icon"><i class="fa-solid fa-lock text-green"></i></div>
+                                    <div class="sec-body">
+                                        <h5>AES-256 local Encryption</h5>
+                                        <p>Enkripsi lokal berjalan aktif di memori.</p>
+                                    </div>
+                                    <div class="sec-status text-green">Active</div>
+                                </div>
+                                <div class="sec-row">
+                                    <div class="sec-icon"><i class="fa-solid fa-cpu text-green"></i></div>
+                                    <div class="sec-body">
+                                        <h5>Keychain (Secure Enclave)</h5>
+                                        <p>Encryption Key dilindungi chip perangkat.</p>
+                                    </div>
+                                    <div class="sec-status text-green">Secured</div>
+                                </div>
+                                <div class="sec-row">
+                                    <div class="sec-icon"><i class="fa-solid fa-face-smile text-green"></i></div>
+                                    <div class="sec-body">
+                                        <h5>Face ID Authentication</h5>
+                                        <p>Akses mendekripsi rahasia dikunci biometrik.</p>
+                                    </div>
+                                    <div class="sec-status text-green">Enabled</div>
+                                </div>
+                                <div class="sec-row">
+                                    <div class="sec-icon"><i class="fa-solid fa-database text-green"></i></div>
+                                    <div class="sec-body">
+                                        <h5>Zero-Knowledge Database</h5>
+                                        <p>CoreData terenkripsi penuh.</p>
+                                    </div>
+                                    <div class="sec-status text-green">Active</div>
+                                </div>
+                            </div>
+
+                            <!-- Real-time AI Risk Card -->
+                            <div class="sec-ai-card">
+                                <div class="sec-ai-header">
+                                    <span>AI LEGACY READINESS SCORE</span>
+                                    <span class="ai-badge" id="app-risk-badge">LOW RISK</span>
+                                </div>
+                                <p id="app-risk-desc">Menganalisis kesiapan warisan digital Anda...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IOS NAVIGATION BAR -->
+                <div class="ios-nav-bar">
+                    <div class="nav-item active" id="nav-dash" onclick="navigateTo('dashboard')">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Home</span>
+                    </div>
+                    <div class="nav-item" id="nav-playbook" onclick="navigateTo('playbook')">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                        <span>Playbook</span>
+                    </div>
+                    <div class="nav-item" id="nav-sec" onclick="navigateTo('security-center')">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Security</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL: FACE ID AUTHENTICATION SIMULATOR -->
+    <div class="auth-overlay" id="faceid-overlay">
+        <div class="faceid-scanner-box">
+            <div class="faceid-ring">
+                <i class="fa-solid fa-face-id scanner-face-icon"></i>
+                <div class="scan-bar"></div>
+            </div>
+            <h3>Face ID Scanning</h3>
+            <p>Memindai wajah Anda untuk mendekripsi registry...</p>
+        </div>
+    </div>
+
+    <!-- MODAL: SECURE VIEW MODAL -->
+    <div class="modal-overlay" id="secret-view-modal">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3 id="modal-secret-name">Aset Terdekripsi</h3>
+                <button class="close-modal" onclick="closeSecretModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="decrypted-block">
+                    <div style="font-size:11px; font-weight:600; color:var(--color-blue); margin-bottom:4px;" id="modal-secret-identifier">ID AKUN: 80123849102</div>
+                    <label>Instruksi Pemulihan Terdekripsi:</label>
+                    <div class="plaintext-value" id="modal-secret-content">Secret content</div>
+                </div>
+                <button class="btn btn-secondary" onclick="copySecretToClipboard()"><i class="fa-solid fa-copy"></i> Salin Petunjuk</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
